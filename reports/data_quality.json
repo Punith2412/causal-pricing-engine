@@ -1,0 +1,17 @@
+{
+  "rows_raw": {
+    "transactions": 5405,
+    "competitor_pricing": 5400
+  },
+  "duplicate_rows_removed": 5,
+  "competitor_price_nulls_before": 27,
+  "competitor_price_nulls_after": 0,
+  "markets": 30,
+  "days": 180,
+  "date_range": [
+    "2025-01-01",
+    "2025-06-29"
+  ],
+  "rows_clean": 5400,
+  "panel_balanced": true
+}

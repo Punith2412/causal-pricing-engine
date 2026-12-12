@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+# generated data is reproducible via `python run_week1.py`
+data/raw/*.csv
+data/raw/*.json
+data/processed/*.csv
+data/processed/*.json
