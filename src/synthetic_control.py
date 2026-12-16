@@ -1,0 +1,51 @@
+"""Week 2: Synthetic Control - fit on days 0-95, validate on 96-119."""
+import numpy as np
+import pandas as pd
+from scipy.optimize import minimize
+
+from . import config as C
+
+def fit_weights(treated_pre, donors_pre):
+    """Find weights that sum to 1, all >= 0."""
+    n_donors = donors_pre.shape[1]
+    x0 = np.ones(n_donors) / n_donors
+
+    def loss(w):
+        pred = donors_pre @ w
+        return float(np.mean((treated_pre - pred) ** 2))
+
+    cons = {"type": "eq", "fun": lambda w: np.sum(w) - 1}
+    bounds = [(0, 1)] * n_donors
+    res = minimize(loss, x0, bounds=bounds, constraints=cons)
+    return res.x
+
+def run_synthetic_control():
+    pre = pd.read_csv(C.PROC_DIR / "pre_period.csv")
+    wide = pre.pivot(index="day_index", columns="market_id", values=C.OUTCOME_COL)
+    y = wide[C.TREATED_MARKET].values
+
+    # Donor pool: exclude neighbours, keep only eligible markets
+    donors = [m for m in wide.columns if m != C.TREATED_MARKET]
+    meta = pre.groupby("market_id")[["is_neighbor"]].first()
+    donors = [m for m in donors if meta.loc[m, "is_neighbor"] == 0]
+
+    n_fit = int(C.TREAT_DAY * C.FIT_FRACTION)
+    y_fit, y_hold = y[:n_fit], y[n_fit:C.TREAT_DAY]
+    donors_fit = wide[donors].values[:n_fit]
+    donors_hold = wide[donors].values[n_fit:C.TREAT_DAY]
+
+    weights = fit_weights(y_fit, donors_fit)
+
+    pred_fit = donors_fit @ weights
+    pred_hold = donors_hold @ weights
+    mspe_fit = float(np.mean((y_fit - pred_fit) ** 2))
+    mspe_hold = float(np.mean((y_hold - pred_hold) ** 2))
+
+    print("Donors:", donors)
+    print("Weights:", dict(zip(donors, np.round(weights, 3))))
+    print(f"MSPE fit (0-{n_fit-1}): {mspe_fit:.2f}")
+    print(f"MSPE holdout ({n_fit}-{C.TREAT_DAY-1}): {mspe_hold:.2f}")
+    return dict(zip(donors, weights)), mspe_fit, mspe_hold
+
+if __name__ == "__main__":
+    run_synthetic_control()
