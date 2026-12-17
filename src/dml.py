@@ -7,12 +7,15 @@ from sklearn.model_selection import cross_val_predict
 # Estimates the causal effect of price on demand
 
 def run_dml(df):
-    # X = confounders, T = price, Y = demand
-    X = df[['day', 'competitor_price']].values if 'competitor_price' in df.columns else df[['day']].values
-    T = df['price'].values
-    Y = df['demand'].values
-
-    # Step 1: Predict Y from X
+     # X = confounders, T = price, Y = demand
+    df = df.copy()
+    df['date'] = pd.to_datetime(df['date'])
+    df['day_of_week'] = df['date'].dt.dayofweek
+    df['is_weekend'] = (df['day_of_week'] >= 5).astype(int)
+    X = df[['day_of_week', 'is_weekend', 'marketing_spend']].values
+    T = df['avg_price'].values
+    Y = df['orders'].values
+       # Step 1: Predict Y from X
     model_y = RandomForestRegressor(n_estimators=100, random_state=42)
     y_hat = cross_val_predict(model_y, X, Y, cv=5)
 
