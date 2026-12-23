@@ -47,7 +47,7 @@ def ingest():
     df = df.sort_values(["market_id", "date"]).reset_index(drop=True)
     start = df.date.min()
     df["day_index"] = (df.date - start).dt.days
-    df["is_weekend"] = (df.date.dt.dayofweek >= 5).astype(int)
+    df["is_weekend"] = (df.date.dt.day_of_week >= 5).astype(int)
     df["log_population"] = np.log(df.population)
     df["price_gap"] = df.competitor_price / df.avg_price - 1
     df[C.TREATMENT_COL] = ((df.is_treated == 1) & (df.day_index >= C.TREAT_DAY)).astype(int)

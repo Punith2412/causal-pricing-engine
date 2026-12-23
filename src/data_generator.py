@@ -40,7 +40,7 @@ def generate(seed: int = C.SEED):
     national = np.zeros(C.N_DAYS)
     for i in range(1, C.N_DAYS):
         national[i] = 0.97 * national[i - 1] + rng.normal(0, 0.01)
-    is_weekend = (dates.dayofweek >= 5).astype(int)
+    is_weekend = (dates.day_of_week >= 5).astype(int)
 
     rows_tx, rows_comp = [], []
     for _, m in meta.iterrows():
