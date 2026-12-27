@@ -1,0 +1,47 @@
+{
+  "truth_pct": 8.59,
+  "naive_pre_post_pct": 7.84,
+  "sc_raw_pct": 12.372931036346984,
+  "sc_adjusted_pct": 10.118182972384577,
+  "sc_adjusted_abs_per_day": 6877.111967035367,
+  "sc_adjusted_placebo_band_95_pct": [
+    6.03696780188199,
+    14.199398142887166
+  ],
+  "sc_adjusted_simulation_band_95_pct": [
+    5.083698167853381,
+    15.152667776915774
+  ],
+  "dml_pct": 10.57685284520526,
+  "dml_cluster_ci_95_pct": [
+    9.519010255883275,
+    11.644913121312111
+  ],
+  "dml_note": "Only one treated market => cluster SE is optimistic; rely on placebo/simulation bands.",
+  "elasticities": {
+    "lcomp": 1.2084410517132254,
+    "lmkt": 0.3337492488243195
+  },
+  "spillover": {
+    "M02": {
+      "att_pct": -0.8533160440649883,
+      "att_abs": -367.2497476884334,
+      "truth_pct": -1.9801352511392738,
+      "truth_abs": -866.8776666666665
+    },
+    "M03": {
+      "att_pct": -1.4897364380280391,
+      "att_abs": -1384.4031835875592,
+      "truth_pct": -1.9801329615840528,
+      "truth_abs": -1714.006666666665
+    },
+    "M04": {
+      "att_pct": -2.917885684231979,
+      "att_abs": -2880.918436163747,
+      "truth_pct": -1.9801328921056727,
+      "truth_abs": -1921.2118333333342
+    }
+  },
+  "net_system_effect_abs_per_day": 2244.540599595628,
+  "net_system_effect_truth_abs_per_day": 1246.663833333334
+}

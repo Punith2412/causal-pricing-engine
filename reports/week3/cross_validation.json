@@ -1,0 +1,90 @@
+{
+  "rolling_origin": {
+    "mean_abs_bias_pct_adj": 4.348808275276123,
+    "mean_abs_bias_pct_raw": 4.342729662028896,
+    "mean_rmspe_pct_adj": 6.05784421437503,
+    "mean_rmspe_pct_naive": 6.643587704123955
+  },
+  "rolling_origin_donor_noise_floor": {
+    "donor_mean_abs_bias_median": 3.4000810100044063,
+    "donor_mean_abs_bias_p90": 4.297789042355358,
+    "donor_mean_signed_bias_mean": -0.10149942562119776,
+    "treated_signed_bias_z_vs_donors": -1.0076021133764206,
+    "treated_abs_bias_percentile_vs_donors": 92.3076923076923
+  },
+  "dml_stability": {
+    "spread_across_learners_pp": 0.12959015390637596,
+    "by_learner": {
+      "hgb": {
+        "ate_pct_mean": 10.5439,
+        "ate_pct_sd": 0.1316,
+        "r2_outcome": 0.3294,
+        "r2_treatment": 0.0131
+      },
+      "lasso": {
+        "ate_pct_mean": 10.5511,
+        "ate_pct_sd": 0.0247,
+        "r2_outcome": 0.3348,
+        "r2_treatment": 0.0116
+      },
+      "rf": {
+        "ate_pct_mean": 10.4215,
+        "ate_pct_sd": 0.0799,
+        "r2_outcome": 0.3129,
+        "r2_treatment": 0.0091
+      }
+    }
+  },
+  "monte_carlo": {
+    "sc_raw_pct": {
+      "mean_error_pp": 5.701289336244967,
+      "sd_pp": 3.7966363844622624,
+      "rmse_pp": 6.796942366947959
+    },
+    "sc_adj_pct": {
+      "mean_error_pp": -0.06928476680092208,
+      "sd_pp": 2.568614696189386,
+      "rmse_pp": 2.504534440473268
+    },
+    "dml_pct": {
+      "mean_error_pp": -0.6700824032114692,
+      "sd_pp": 3.184639104432867,
+      "rmse_pp": 3.175506312590558
+    },
+    "sc_adj_group_errors_pp": {
+      "weekday": {
+        "mean_error_pp": -0.07975334971665013,
+        "sd_pp": 2.6992428641944373
+      },
+      "weekend": {
+        "mean_error_pp": -0.04485807333089031,
+        "sd_pp": 2.4338660209759344
+      },
+      "ramp_weekday": {
+        "mean_error_pp": -0.2098706887619492,
+        "sd_pp": 4.403056493084401
+      },
+      "ramp_weekend": {
+        "mean_error_pp": 0.027449357387479,
+        "sd_pp": 4.749167198945639
+      },
+      "full_weekday": {
+        "mean_error_pp": -0.039091681264995334,
+        "sd_pp": 2.876887485087386
+      },
+      "full_weekend": {
+        "mean_error_pp": -0.06551733925042513,
+        "sd_pp": 2.932386626123676
+      },
+      "ramp_phase": {
+        "mean_error_pp": -0.14206496129068408,
+        "sd_pp": 4.3368719290047775
+      },
+      "full_phase": {
+        "mean_error_pp": -0.04713427282577722,
+        "sd_pp": 2.8336438362827585
+      }
+    }
+  },
+  "monte_carlo_runs": 20
+}

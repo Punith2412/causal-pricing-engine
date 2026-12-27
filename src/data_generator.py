@@ -106,6 +106,12 @@ def generate(seed: int = C.SEED):
         "note": "Validation only. Do NOT use in training or feature building.",
     }
 
+    # ---- daily truth for treated + neighbour markets (validation only) ----
+    truth_daily = tx[tx.market_id.isin([C.TREATED_MARKET] + C.NEIGHBOR_MARKETS)][
+        ["market_id", "date", "revenue", "revenue_counterfactual"]].copy()
+    truth_daily["day_index"] = (truth_daily.date - dates[0]).dt.days
+    truth_daily["is_weekend"] = (truth_daily.date.dt.dayofweek >= 5).astype(int)
+
     # ---- strip counterfactual from the 'observable' transactions file ----
     tx_obs = tx.drop(columns="revenue_counterfactual")
 
@@ -113,14 +119,15 @@ def generate(seed: int = C.SEED):
     comp.loc[rng.choice(len(comp), int(0.005 * len(comp)), replace=False), "competitor_price"] = np.nan
     tx_obs = pd.concat([tx_obs, tx_obs.sample(5, random_state=seed)], ignore_index=True)
 
-    return meta, tx_obs, comp, truth
+    return meta, tx_obs, comp, truth, truth_daily
 
 
 def write_raw():
-    meta, tx, comp, truth = generate()
+    meta, tx, comp, truth, truth_daily = generate()
     C.RAW_DIR.mkdir(parents=True, exist_ok=True)
     meta.to_csv(C.RAW_DIR / "market_metadata.csv", index=False)
     tx.to_csv(C.RAW_DIR / "transactions.csv", index=False)
     comp.to_csv(C.RAW_DIR / "competitor_pricing.csv", index=False)
     (C.RAW_DIR / "ground_truth.json").write_text(json.dumps(truth, indent=2))
+    truth_daily.to_csv(C.RAW_DIR / "ground_truth_daily.csv", index=False)
     return truth
