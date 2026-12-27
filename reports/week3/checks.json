@@ -1,0 +1,15 @@
+{
+  "placebo_space_p<=0.10": true,
+  "placebo_time_max_abs_effect<=3pp": true,
+  "rolling_origin_signed_bias_|mean|<=2pp": false,
+  "rolling_origin_bias_within_donor_p90": false,
+  "adjustment_helps_when_competitor_moves(origin110)": true,
+  "dml_learner_spread<=1pp": true,
+  "random_common_cause_shift<=0.5pp": true,
+  "subset_range_within_2pp": true,
+  "placebo_treatment_mean_abs<=1pp": true,
+  "SC_and_DML_agree_within_2pp": true,
+  "truth_inside_simulation_band": true,
+  "adjusted_SC_unbiased_in_MC(|mean err|<=1pp)": true,
+  "all_CATE_groups_unbiased_in_MC(|mean err|<=1pp)": true
+}

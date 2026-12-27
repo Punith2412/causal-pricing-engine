@@ -1,0 +1,90 @@
+{
+  "placebo_in_space": {
+    "n_placebos": 26,
+    "p_value_ratio": 0.037037037037037035,
+    "p_value_ratio_good_fit_only": 0.037037037037037035,
+    "p_value_two_sided_att": 0.037037037037037035,
+    "n_placebos_good_fit": 26,
+    "treated_ratio": 2.2007480249634153,
+    "placebo_att_pct_mean": 0.04174162550313453,
+    "placebo_att_pct_sd": 2.082252638011524,
+    "treated_att_pct": 10.118182972384577,
+    "placebo_band_95_pct": [
+      6.03696780188199,
+      14.199398142887166
+    ]
+  },
+  "placebo_in_time": [
+    {
+      "fake_launch_day": 60,
+      "horizon_days": 60,
+      "effect_pct_adj": -2.8913430099595248,
+      "effect_pct_raw": -0.8760720347794864
+    },
+    {
+      "fake_launch_day": 75,
+      "horizon_days": 45,
+      "effect_pct_adj": 0.04887000056993903,
+      "effect_pct_raw": 1.3414441066863805
+    },
+    {
+      "fake_launch_day": 90,
+      "horizon_days": 30,
+      "effect_pct_adj": 2.999831445189094,
+      "effect_pct_raw": 4.721868377376928
+    },
+    {
+      "fake_launch_day": 100,
+      "horizon_days": 20,
+      "effect_pct_adj": 2.886732651328643,
+      "effect_pct_raw": 4.876371486360003
+    }
+  ],
+  "leave_one_out_range_pct": [
+    9.605075155292218,
+    10.247113859617341
+  ],
+  "dml_refuters": {
+    "baseline_pct": 10.57685284520526,
+    "random_common_cause_pct": 10.550454280866017,
+    "subset_pct": {
+      "mean": 10.262843954157256,
+      "min": 9.80143293247681,
+      "max": 11.00059007647455
+    },
+    "placebo_treatment_pct": {
+      "mean": -0.19181434270102563,
+      "sd": 1.57711239780862,
+      "min": -3.290709329233695,
+      "max": 1.6901749715028669
+    },
+    "omit_competitor_price_pct": 12.183014912690817,
+    "omit_marketing_pct": 11.042478211826658,
+    "omit_both_pct": 12.73310611189315
+  },
+  "unobserved_confounding": {
+    "theta_pct": 10.57685284520526,
+    "robustness_value": 0.17177224006280173,
+    "interpretation": "An unobserved confounder would need to explain 17.2% of the residual variance of BOTH treatment and revenue to bring the estimate to zero.",
+    "benchmarks": {
+      "lcomp": {
+        "R2_dz": 0.0011365920515450378,
+        "R2_yz": 0.003189845581658912,
+        "adjusted_pct": {
+          "1x_as_strong": 10.464691988271179,
+          "2x_as_strong": 10.352517358047477,
+          "3x_as_strong": 10.240328900828041
+        }
+      },
+      "lmkt": {
+        "R2_dz": 0.0013145940543681789,
+        "R2_yz": 0.000602820498241452,
+        "adjusted_pct": {
+          "1x_as_strong": 10.52439625737068,
+          "2x_as_strong": 10.471895485498123,
+          "3x_as_strong": 10.419350411270518
+        }
+      }
+    }
+  }
+}
