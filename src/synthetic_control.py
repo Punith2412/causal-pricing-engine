@@ -6,20 +6,42 @@ from scipy.optimize import minimize
 from . import config as C
 
 def fit_weights(treated_pre, donors_pre):
-    """Find weights that sum to 1, all >= 0."""
+    """Find non-negative donor weights summing to 1."""
     n_donors = donors_pre.shape[1]
+
+    if n_donors == 0:
+        raise ValueError("No eligible donor markets found.")
+
+    # Scale the outcome to improve numerical stability.
+    scale = max(float(np.std(treated_pre)), 1.0)
+    treated_scaled = treated_pre / scale
+    donors_scaled = donors_pre / scale
+
     x0 = np.ones(n_donors) / n_donors
 
     def loss(w):
-        pred = donors_pre @ w
-        return float(np.mean((treated_pre - pred) ** 2))
+        pred = donors_scaled @ w
+        return float(np.mean((treated_scaled - pred) ** 2))
 
-    cons = {"type": "eq", "fun": lambda w: np.sum(w) - 1}
+    cons = {
+        "type": "eq",
+        "fun": lambda w: np.sum(w) - 1
+    }
     bounds = [(0, 1)] * n_donors
-    res = minimize(loss, x0, bounds=bounds, constraints=cons)
+
+    res = minimize(
+        loss,
+        x0,
+        method="SLSQP",
+        bounds=bounds,
+        constraints=cons,
+        options={"maxiter": 2000, "ftol": 1e-10}
+    )
+
     if not res.success:
         raise RuntimeError(f"Optimization failed: {res.message}")
-     return res.x
+
+    return res.x
 
 def run_synthetic_control():
     pre = pd.read_csv(C.PROC_DIR / "pre_period.csv")
