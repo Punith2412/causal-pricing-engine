@@ -17,7 +17,9 @@ def fit_weights(treated_pre, donors_pre):
     cons = {"type": "eq", "fun": lambda w: np.sum(w) - 1}
     bounds = [(0, 1)] * n_donors
     res = minimize(loss, x0, bounds=bounds, constraints=cons)
-    return res.x
+    if not res.success:
+        raise RuntimeError(f"Optimization failed: {res.message}")
+     return res.x
 
 def run_synthetic_control():
     pre = pd.read_csv(C.PROC_DIR / "pre_period.csv")
