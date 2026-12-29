@@ -110,7 +110,7 @@ def generate(seed: int = C.SEED):
     truth_daily = tx[tx.market_id.isin([C.TREATED_MARKET] + C.NEIGHBOR_MARKETS)][
         ["market_id", "date", "revenue", "revenue_counterfactual"]].copy()
     truth_daily["day_index"] = (truth_daily.date - dates[0]).dt.days
-    truth_daily["is_weekend"] = (truth_daily.date.dt.dayofweek >= 5).astype(int)
+    truth_daily["is_weekend"] = (truth_daily.date.dt.day_of_week >= 5).astype(int)
 
     # ---- strip counterfactual from the 'observable' transactions file ----
     tx_obs = tx.drop(columns="revenue_counterfactual")
