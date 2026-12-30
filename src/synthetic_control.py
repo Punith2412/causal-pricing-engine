@@ -7,6 +7,11 @@ from . import config as C
 
 def fit_weights(treated_pre, donors_pre):
     """Find non-negative donor weights summing to 1."""
+    donors_pre = np.asarray(donors_pre, dtype=float) 
+    treated_pre = np.asarray(treated_pre, dtype=float) 
+    scale = np.std(treated_pre) or 1.0
+    donors_pre = donors_pre / scale 
+    treated_pre = treated_pre / scale
     n_donors = donors_pre.shape[1]
 
     if n_donors == 0:
