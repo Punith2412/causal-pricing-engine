@@ -255,6 +255,35 @@ if page == "Executive Overview":
 
     st.subheader("Validation summary")
 
+    check_descriptions = {
+        "placebo_space_p<=0.10":
+            "Placebo-in-space: compares the estimated effect with effects from untreated donor markets.",
+        "placebo_time_max_abs_effect<=3pp":
+            "Placebo-in-time: checks whether a fake launch date produces a large effect.",
+        "rolling_origin_signed_bias_|mean|<=2pp":
+            "Rolling-origin signed bias: this check failed because the forecast bias exceeded its required threshold.",
+        "rolling_origin_bias_within_donor_p90":
+            "Donor noise comparison: this check failed because the treated market's absolute bias exceeded the donor 90th-percentile threshold.",
+        "adjustment_helps_when_competitor_moves(origin110)":
+            "Checks whether adjustment helps when competitor prices change.",
+        "dml_learner_spread<=1pp":
+            "Checks whether DML estimates remain consistent across learners.",
+        "random_common_cause_shift<=0.5pp":
+            "Checks whether a simulated unobserved common cause substantially changes the estimate.",
+        "subset_range_within_2pp":
+            "Checks whether estimates remain stable across data subsets.",
+        "placebo_treatment_mean_abs<=1pp":
+            "Checks whether placebo treatment estimates remain close to zero.",
+        "SC_and_DML_agree_within_2pp":
+            "Checks whether Synthetic Control and DML estimates agree.",
+        "truth_inside_simulation_band":
+            "Checks whether the simulated true effect falls inside the estimated uncertainty band.",
+        "adjusted_SC_unbiased_in_MC(|mean err|<=1pp)":
+            "Monte Carlo: checks whether adjusted Synthetic Control has mean error within the required threshold.",
+        "all_CATE_groups_unbiased_in_MC(|mean err|<=1pp)":
+            "Monte Carlo: checks whether CATE subgroup estimates have mean errors within the required threshold.",
+    }
+
     if isinstance(checks, dict) and checks:
         check_rows = []
 
@@ -262,20 +291,33 @@ if page == "Executive Overview":
             if isinstance(result, dict):
                 status = result.get(
                     "status",
-                    result.get("passed", "See report"),
+                    result.get("passed", "REVIEW"),
                 )
                 detail = result.get("message", "")
             else:
                 status = result
                 detail = ""
 
-            check_rows.append(
-                {
-                    "Check": name,
-                    "Result": str(status),
-                    "Details": str(detail),
-                }
+            if isinstance(status, bool):
+                label = "PASS" if status else "FAIL"
+            elif status is None:
+                label = "REVIEW"
+            else:
+                label = str(status).upper()
+
+            description = check_descriptions.get(
+                name,
+                name.replace("_", " ").replace("<=", " less than or equal to "),
             )
+
+            if detail:
+                description = f"{description} {detail}"
+
+            check_rows.append({
+                "Check": name.replace("_", " "),
+                "Result": label,
+                "Details": description,
+            })
 
         show_dataframe(pd.DataFrame(check_rows))
     else:

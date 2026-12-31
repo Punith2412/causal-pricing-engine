@@ -48,3 +48,78 @@ docs/                  handoff and notes
 - `main` is protected. Work on `week<N>/<topic>` branches and merge by pull request.
 - Commit messages: `type(scope): summary` (`feat(ingest): add schema validation`).
 - Push at least one commit every day.
+## Dashboard and Local Setup
+
+### Prerequisites
+- Python 3.10 or a compatible version supported by the project dependencies
+- Git
+
+### Installation
+
+Clone the repository and enter the project directory:
+
+```bash
+git clone https://github.com/Punith2412/causal-pricing-engine.git
+cd causal-pricing-engine
+```
+
+Create and activate a virtual environment.
+
+**Windows PowerShell:**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the project dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Run the Streamlit Dashboard
+
+Start the dashboard from the project root:
+
+```bash
+python -m streamlit run app/app.py
+```
+
+Streamlit will display a local URL in the terminal. Open that URL in your browser to explore the dashboard.
+
+### Run the Tests
+
+Run the automated test suite:
+
+```bash
+python -m pytest -q
+```
+
+The latest recorded test result is **25 passed**. Run the tests again after making changes to confirm the current result.
+
+### Analytical Results and Validation
+
+The project compares multiple causal estimation approaches, including Synthetic Control and Double Machine Learning (DML).
+
+Previously recorded estimates include:
+
+| Method | Estimated effect |
+|---|---:|
+| Naive pre/post comparison | 7.84% |
+| Raw Synthetic Control | 12.37% |
+| Adjusted Synthetic Control | 10.12% |
+| Double Machine Learning | 10.58% |
+| Simulated true effect | 8.59% |
+
+These estimates come from the project's simulated data and should not be interpreted as verified real-world pricing effects.
+
+Robustness checks include placebo analyses, leave-one-donor-out analysis, alternative model specifications, and rolling-origin validation.
+
+**Known analytical limitations:** Two rolling-origin validation checks have previously failed: the absolute signed-bias threshold and the requirement that rolling-origin bias remain within the donor 90th-percentile benchmark. These results indicate that further validation and investigation are needed. They are analytical validation findings, distinct from automated software test results.
+
+### Deployment
+
+The dashboard is intended for deployment on Streamlit Community Cloud, connected to the project's GitHub repository. Public deployment is pending confirmation.
+
+Before deployment, verify dependency compatibility, configure any required secrets securely, and confirm that the deployed application can access all required project files and data.
