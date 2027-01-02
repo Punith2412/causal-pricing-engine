@@ -607,28 +607,45 @@ elif page == "Validation":
 
     st.divider()
 
-    # 2. Cross-validation
+        # 2. Cross-validation
     st.subheader("Cross-Validation")
 
     if isinstance(cross_validation, dict) and cross_validation:
         cv_rows = []
 
-        for name, value in cross_validation.items():
-            if isinstance(value, (str, int, float, bool)) or value is None:
-                display_value = value
-            else:
-                display_value = str(value)
+        def add_cv_rows(name, value):
+            if isinstance(value, dict):
+                for sub_name, sub_value in value.items():
+                    add_cv_rows(f"{name} - {sub_name}", sub_value)
 
-            cv_rows.append({
-                "Metric": name.replace("_", " ").title(),
-                "Result": display_value
-            })
+            elif isinstance(value, (list, tuple)):
+                for index, item in enumerate(value, start=1):
+                    add_cv_rows(f"{name} - {index}", item)
+
+            else:
+                if isinstance(value, float):
+                    display_value = round(value, 4)
+                elif value is None:
+                    display_value = "N/A"
+                else:
+                    display_value = value
+
+                cv_rows.append({
+                    "Metric": name.replace("_", " ").replace("|", " | ").title(),
+                    "Result": display_value
+                })
+
+        for name, value in cross_validation.items():
+            add_cv_rows(name, value)
+
+        cv_df = pd.DataFrame(cv_rows)
 
         st.dataframe(
-            pd.DataFrame(cv_rows),
+            cv_df,
             use_container_width=True,
             hide_index=True
         )
+
     else:
         st.warning("Cross-validation results are unavailable.")
 
